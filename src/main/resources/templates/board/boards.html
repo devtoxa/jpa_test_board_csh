@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판 (글 목록)</title>
+    <th:block th:replace="~{includes/common :: head}"></th:block>
+</head>
+<body>
+<div th:replace="~{includes/common :: nav}"></div>
+
+<!--Boards-->
+<div class="container">
+
+    <div class="container">
+        <span class="totalText">
+            총 <i th:text="${count}"></i>개의 글
+        </span>
+
+        <table class="table table-hover">
+            <thead>
+            <tr>
+                <th>번호</th>
+                <th>제목</th>
+                <th>작성자</th>
+                <th>작성일</th>
+                <th>조회수</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="board : ${boards.content}">
+                <td th:text="${board.id}"></td>
+                <td>
+                    <a th:href="@{/board/{id}(id=${board.id})}" th:text="${board.title}"></a>
+                </td>
+                <td th:text="${board.user.userId}"></td>
+                <td th:text="${#temporals.format(board.regdate, 'yyyy-MM-dd')}"></td>
+                <td th:text="${board.hitCount}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(boards)}">
+                <td colspan="5" class="text-center">게시글이 없습니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-between mt-5">
+        <form class="d-inline-flex" th:action="@{/boards}" method="get" style="height: 30px; gap: 5px;">
+            <select class="form-select mr-1" id="field" name="field" style="height: 30px;">
+                <option value="title" >제목</option>
+                <option value="content">내용</option>
+            </select>
+            <input type="text" class="form-control" id="word" name="word"  style="height: 30px;">
+            <button type="submit" class="btn btn-success btn-sm" style="height: 30px;">Search</button>
+        </form>
+        <!-- 페이지네이션 -->
+        <ul class="pagination" style="justify-content: center;">
+            <!-- 이전 페이지 -->
+            <li class="page-item prev" th:if="${boards.first == false}" >
+                <a class="page-link" th:href="@{/boards?page={page}&field={field}&word={word}(page =${boards.number-1},field=${field}, word=${word})}" th:text="이전"></a>
+            </li>
+            <!-- 다음 페이지 -->
+            <li class="page-item next" th:if="${boards.last == false}" >
+                <a class="page-link" th:href="@{/boards?page={page}&field={field}&word={word}(page =${boards.number+1},field=${field}, word=${word})}" th:text="다음"></a>
+            </li>
+        </ul>
+
+    </div>
+
+</div>
+
+<!--/Boards-->
+
+
+<div th:replace="~{includes/common :: footer}"></div>
+<script th:src="@{/js/board/boards.js}"></script>
+</body>
+</html>

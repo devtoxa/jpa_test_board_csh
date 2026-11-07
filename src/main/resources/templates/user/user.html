@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>회원가입</title>
+    <th:block th:replace="~{includes/common :: head}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{includes/common :: nav}"></th:block>
+<div class="container mt-3">
+    <fieldset>
+        <legend>
+            <h3 class="text-center">회원가입</h3>
+        </legend>
+        <form id="frm">
+            <div class="mb-3 mt-3">
+                <label for="userId">아이디:</label>
+                <th:block th:if="${ session.user == null}">
+                    <input type="text" class="form-control" id="userId" placeholder="Enter userId" name="userId"
+                           value="">
+                </th:block>
+                <th:block th:if="${ session.user != null}">
+                    <input type="text" class="form-control" id="userId" placeholder="Enter userId" name="userId"
+                           th:value="${session.user.userId}" readonly="readonly">
+                </th:block>
+            </div>
+            <div class="mb-3">
+                <label for="email">이메일:</label>
+                <th:block th:if="${ session.user == null}">
+                    <input type="email" class="form-control" id="email" placeholder="Enter email" name="email" value="">
+                </th:block>
+                <th:block th:if="${ session.user != null}">
+                    <input type="email" class="form-control" id="email" placeholder="Enter email" name="email" th:value="${session.user.email}">
+                </th:block>
+            </div>
+            <div class="mb-3">
+                <label for="password">비밀번호:</label>
+                <th:block th:if="${ session.user == null}">
+                    <input type="password" class="form-control" id="password" placeholder="Enter password"
+                           name="password" value=""></th:block>
+                </th:block>
+                <th:block th:if="${ session.user != null}">
+                    <input type="password" class="form-control" id="password" placeholder="Enter password"
+                           name="password"
+                           th:value="${session.user.password}">
+                </th:block>
+            </div>
+
+            <div class="mb-3">
+                <label for="pwd_check">비밀번호 확인:</label>
+                <th:block th:if="${ session.user == null}">
+                    <input type="password" class="form-control" id="pwd_check" placeholder="Enter pwd_check"
+                           name="pwd_check" value="">
+                </th:block>
+                <th:block th:if="${ session.user != null}">
+                <input type="password" class="form-control" id="pwd_check" placeholder="Enter pwd_check"
+                       name="pwd_check" th:value="${session.user.password}">
+                </th:block>
+            </div>
+            <div class="mt-3">
+                <th:block th:if="${ session.user == null}">
+
+                    <button type="button" class="btn btn-primary" id="btnJoin">회원가입</button>
+                </th:block>
+                <th:block th:if="${ session.user != null}">
+                    <button type="button" class="btn btn-primary" id="btnUpdate">회원수정</button>
+                </th:block>
+            </div>
+        </form>
+    </fieldset>
+</div>
+<div th:replace="~{includes/common :: footer}"></div>
+<script th:src="@{/js/user/user.js}"></script>
+</body>
+</html>
